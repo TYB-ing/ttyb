@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>车辆实时监测 | 新电监测云</title>
+<style>
+*{margin:0;padding:0;color:#fff;font-family:微软雅黑;}
+body{background:#050d29;padding:20px;}
+.top{display:flex;gap:20px;align-items:center;margin-bottom:20px;}
+.back{padding:6px 15px;background:#0066cc;border-radius:4px;text-decoration:none;}
+.search-box input{width:300px;height:36px;padding:0 10px;color:#000;border:none;border-radius:4px;}
+.search-box button{height:36px;padding:0 15px;background:#0099ff;border:none;cursor:pointer;border-radius:4px;}
+.wrap{display:grid;grid-template-columns:350px 1fr;gap:20px;}
+.info-card{background:rgba(16,40,100,0.5);border:1px solid #2356cc;border-radius:8px;padding:20px;}
+.title{font-size:18px;color:#00ccff;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #2356cc;}
+.info-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #18347a;}
+.red{color:#ff4444}
+.green{color:#00ff99}
+.chart-area{background:rgba(16,40,100,0.5);border:1px solid #2356cc;border-radius:8px;padding:20px;}
+#bms-curve{width:100%;height:400px;}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="top">
+        <a href="index.html" class="back">← 返回首页大屏</a>
+        <div class="search-box">
+            <input placeholder="输入车辆VIN码查询车辆">
+            <button>查询监测</button>
+        </div>
+    </div>
+    <div class="wrap">
+        <div class="info-card">
+            <div class="title">车辆基础实时数据</div>
+            <div class="info-row"><span>VIN码</span><span>LFV5A24VXXXXXX1234</span></div>
+            <div class="info-row"><span>车辆型号</span><span>纯电动SUV</span></div>
+            <div class="info-row"><span>当前电量SOC</span><span class="green">78%</span></div>
+            <div class="info-row"><span>电池总电压</span><span>386.2V</span></div>
+            <div class="info-row"><span>最高电芯温度</span><span>32℃</span></div>
+            <div class="info-row"><span>电芯最大压差</span><span class="green">0.03V（正常）</span></div>
+            <div class="info-row"><span>电机转速</span><span>1250r/min</span></div>
+            <div class="info-row"><span>当前车速</span><span>36km/h</span></div>
+            <div class="info-row"><span>电池健康SOH</span><span>94%</span></div>
+            <div class="info-row"><span>故障码状态</span><span class="green">无故障</span></div>
+            <div class="info-row"><span>车辆定位</span><span>广东省深圳市南山区</span></div>
+        </div>
+        <div class="chart-area">
+            <div class="title">BMS电池电压/温度实时曲线</div>
+            <div id="bms-curve"></div>
+        </div>
+    </div>
+<script>
+window.onload=()=>{
+    const chart=echarts.init(document.getElementById('bms-curve'));
+    chart.setOption({
+        backgroundColor:'transparent',
+        tooltip:{trigger:'axis'},
+        legend:{data:['电芯电压','电池温度']},
+        xAxis:{type:'category',data:['00:00','02:00','04:00','06:00','08:00','10:00','12:00']},
+        yAxis:[{name:'电压(V)'},{name:'温度(℃)'}],
+        series:[
+            {name:'电芯电压',type:'line',data:[3.22,3.21,3.23,3.24,3.22,3.23,3.24]},
+            {name:'电池温度',type:'line',yAxisIndex:1,data:[22,21,23,26,30,32,31]}
+        ]
+    })
+}
+</script>
+</body>
+</html>
